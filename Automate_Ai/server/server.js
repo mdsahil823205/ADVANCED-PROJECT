@@ -1,0 +1,25 @@
+import "dotenv/config";
+import express from "express";
+import config from "./src/configs/config.js";
+import dbConnect from "./src/configs/dbConnect.js";
+import authRouter from "./src/routes/auth.route.js";
+import morgan from "morgan";
+import cookieParser from "cookie-parser";
+const app = express();
+
+app.use(express.json());
+app.use(cookieParser())
+app.use(morgan("dev"))
+app.get("/health", (req, res) => {
+  res.send("all is well");
+});
+
+const port = config.PORT_SECRET || 3000;
+
+//auth routes
+app.use("/api/auth", authRouter);
+
+dbConnect();
+app.listen(port, () => {
+  console.log(`server is running on  port number : ${port}`);
+});
